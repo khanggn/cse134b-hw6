@@ -1,7 +1,7 @@
 ---
 import Footer from "../components/Footer.astro";
 
-const { title, description } = Astro.props;
+const { title, description, mainClass } = Astro.props;
 ---
 
 <!doctype html>
@@ -29,12 +29,16 @@ const { title, description } = Astro.props;
       <nav>
         <ul>
           <li><a href="/">Home</a></li>
+          <li><a href="/playlists/">My Playlists</a></li>
           <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/resume/khangresume.pdf" target="_blank">Resume</a></li>
         </ul>
       </nav>
       <button class="theme-toggle" aria-label="Switch to light mode" hidden></button>
     </header>
-    <main>
+    <!-- if a page doesn't pass mainClass, Astro leaves the class attribute off -->
+    <main class={mainClass}>
       <slot />
     </main>
     <Footer />
