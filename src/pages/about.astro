@@ -94,4 +94,27 @@ const experience = [
       2023 – Jun 2027
     </p>
   </section>
+
+  <section class="github-activity">
+    <h2>Recently Played on GitHub</h2>
+    <p>
+      Want to see what I'm building right now? These are my most recently
+      updated public repos, pulled live from GitHub.
+    </p>
+    <button type="button" id="repos-limit-toggle" hidden>
+      Show more repos
+    </button>
+    <recent-repos username="khanggn" limit="3">
+      <noscript>
+        <p>
+          Turn on JavaScript to see my latest GitHub activity, or
+          <a href="https://github.com/khanggn">visit my GitHub profile</a>.
+        </p>
+      </noscript>
+    </recent-repos>
+  </section>
+
+  <link rel="stylesheet" href="/css/recent-repos.css" />
+  <script is:inline src="/js/recent-repos.js"></script>
+  <script is:inline src="/js/recent-repos-controls.js"></script>
 </BaseLayout>

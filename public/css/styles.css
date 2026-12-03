@@ -963,20 +963,27 @@ nav[aria-label="Playlists"] a:hover {
     color: var(--color-accent);
 }
 
-/* styling for the custom component */
-
-cat-facts {
-    --cat-facts-background: var(--color-surface);
-    --cat-facts-text: var(--color-text);
-    --cat-facts-heading: var(--color-heading);
-    --cat-facts-border: var(--color-border);
-    --cat-facts-accent: var(--color-accent);
-    --cat-facts-button-text: var(--color-bg);
-    --cat-facts-error: var(--color-error);
-    --cat-facts-radius: var(--radius);
+/* RECENT REPOS COMPONENT*/
+recent-repos {
+    --repos-background: var(--color-surface);
+    --repos-text: var(--color-text);
+    --repos-border: var(--color-border);
+    --repos-accent: var(--color-accent);
+    --repos-button-text: var(--color-bg);
+    --repos-error: var(--color-error);
+    --repos-radius: var(--radius);
 }
 
-#compact-toggle {
+.github-activity {
+    padding-block: 2rem 3rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.github-activity > p {
+    max-width: 65ch;
+}
+
+#repos-limit-toggle {
     padding: 0.5rem 1rem;
     font: inherit;
     background-color: transparent;
@@ -984,11 +991,6 @@ cat-facts {
     border: 2px solid var(--color-accent);
     border-radius: 999px;
     cursor: pointer;
-}
-
-#compact-toggle[aria-pressed="true"] {
-    background-color: var(--color-accent);
-    color: var(--color-bg);
 }
 
 /* different screen sizes */

@@ -7,8 +7,6 @@ role: "UI/UX Designer"
 team: "7 designers"
 timeline: "Apr 2025 – Present"
 tools: "Figma, Squarespace, custom HTML/CSS/JS"
-cover: "/images/wcasl/hero.webp"
-coverAlt: "West Coast Adult Soccer League website"
 ---
  
 ## At a Glance

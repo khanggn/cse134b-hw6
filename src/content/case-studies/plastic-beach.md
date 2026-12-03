@@ -7,8 +7,6 @@ role: "UI/UX Designer"
 team: "5 designers"
 timeline: "Apr 2025 – Jul 2025"
 tools: "Figma, Wix, custom HTML/CSS/JS"
-cover: "/images/plasticbeach/hero.webp"
-coverAlt: "Plastic Beach redesigned recycling materials"
 ---
  
 ## At a Glance

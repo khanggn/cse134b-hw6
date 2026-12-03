@@ -1,0 +1,56 @@
+recent-repos {
+    display: block;
+    max-width: 40rem;
+    margin-top: 1rem;
+    padding: 1.5rem;
+    background-color: var(--repos-background, #303030);
+    color: var(--repos-text, #E8E8E3);
+    border: 1px solid var(--repos-border, rgba(255, 255, 255, 0.1));
+    border-radius: var(--repos-radius, 1rem);
+}
+ 
+.recent-repos-list {
+    margin: 0 0 1.25rem;
+    padding-left: 1.5rem;
+    display: grid;
+    gap: 1rem;
+}
+ 
+.recent-repos-list a {
+    font-weight: 600;
+    color: var(--repos-accent, #C4B5FD);
+}
+ 
+.recent-repos-list p {
+    margin: 0.25rem 0 0;
+}
+ 
+.recent-repos-meta,
+.recent-repos-status {
+    font-size: 0.875rem;
+}
+ 
+.recent-repos-status[data-state="error"] {
+    color: var(--repos-error, #F87171);
+}
+ 
+recent-repos button {
+    padding: 0.5rem 1rem;
+    font: inherit;
+    background-color: var(--repos-accent, #C4B5FD);
+    color: var(--repos-button-text, #262626);
+    border: 2px solid var(--repos-accent, #C4B5FD);
+    border-radius: 999px;
+    cursor: pointer;
+}
+ 
+recent-repos button:focus-visible,
+.recent-repos-list a:focus-visible {
+    outline: 3px solid var(--repos-accent, #C4B5FD);
+    outline-offset: 3px;
+}
+ 
+recent-repos button[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: wait;
+}

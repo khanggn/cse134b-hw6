@@ -5,10 +5,8 @@ playlist: "UI/UX Case Studies"
 order: 3
 role: "UI/UX Designer"
 team: "3 designers"
-timeline: "FILL IN"
+timeline: "March 2026 – June 2026"
 tools: "Figma"
-cover: "/images/propel/landing-page.webp"
-coverAlt: "Propel home screen with the meal planning entry point"
 ---
  
 ## Overview
