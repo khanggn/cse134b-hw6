@@ -1,6 +1,6 @@
 ---
 title: "West Coast Adult Soccer League"
-summary: "Designed and launched a full website for an 800+ player South OC soccer league — simple enough for schedule-checkers, smooth enough for first-time registrants."
+summary: "Designed and launched a full website for an 800+ player South OC soccer league. Simple enough for schedule-checkers, smooth enough for first-time registrants."
 playlist: "UI/UX Case Studies"
 order: 1
 role: "UI/UX Designer"

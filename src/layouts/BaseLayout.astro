@@ -19,13 +19,7 @@ const { title, description, mainClass } = Astro.props;
   </head>
   <body>
     <header>
-      <a href="/">
-        <svg width="40" height="40" viewBox="0 0 40 40" role="img">
-          <title>Khang's logo</title>
-          <rect width="40" height="40" fill="black" />
-        </svg>
-        Khang N
-      </a>
+      <a href="/">Khang Nguyen</a>
       <nav>
         <ul>
           <li><a href="/">Home</a></li>
@@ -37,7 +31,6 @@ const { title, description, mainClass } = Astro.props;
       </nav>
       <button class="theme-toggle" aria-label="Switch to light mode" hidden></button>
     </header>
-    <!-- if a page doesn't pass mainClass, Astro leaves the class attribute off -->
     <main class={mainClass}>
       <slot />
     </main>

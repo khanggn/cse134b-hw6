@@ -404,6 +404,9 @@ nav[aria-label="Playlists"] a:hover {
 
 /* Child combinator: the playlist cover image */
 .playlist > img {
+    width: 10rem;
+    aspect-ratio: 1;
+    object-fit: cover;
     border-radius: calc(var(--radius) / 2);
 }
 
@@ -458,7 +461,7 @@ nav[aria-label="Playlists"] a:hover {
     padding-block: 3rem;
 }
 
-.about > img {
+.about img {
     max-width: 15rem;
     border-radius: var(--radius);
 }
@@ -559,7 +562,7 @@ nav[aria-label="Playlists"] a:hover {
 .top-artists li {
     counter-increment: rank;
     display: grid;
-    grid-template-columns: 2rem auto 1fr auto;
+    grid-template-columns: 2rem 1fr auto;
     align-items: center;
     gap: 0.5rem 1rem;
     padding-block: 1rem;
@@ -571,10 +574,6 @@ nav[aria-label="Playlists"] a:hover {
     font-family: var(--font-heading);
     font-size: var(--text-h3);
     color: var(--color-heading);
-}
-
-.top-artists img {
-    border-radius: 50%;
 }
 
 .top-artists b {
@@ -590,7 +589,7 @@ nav[aria-label="Playlists"] a:hover {
 
 .top-artists li span {
     grid-row: 1;
-    grid-column: 4;
+    grid-column: 3;
     font-size: var(--text-sm);
 }
 
@@ -947,10 +946,6 @@ nav[aria-label="Playlists"] a:hover {
     padding-block: 4rem;
 }
 
-.not-found > img {
-    border-radius: 50%;
-}
-
 .not-found h1,
 .not-found > p {
     margin: 0;
@@ -1051,7 +1046,7 @@ recent-repos {
         align-items: start;
     }
 
-    .about > img {
+    .about > picture {
         grid-column: 1;
         grid-row: 1 / span 6;
     }
@@ -1074,16 +1069,16 @@ recent-repos {
     }
 
     .top-artists li {
-        grid-template-columns: 2rem auto 10rem 1fr auto;
+        grid-template-columns: 2rem 10rem 1fr auto;
     }
 
     .top-artists progress {
         grid-row: 1;
-        grid-column: 4;
+        grid-column: 3;
     }
 
     .top-artists li span {
-        grid-column: 5;
+        grid-column: 4;
     }
     .case-study {
         grid-template-columns: 14rem 1fr;
