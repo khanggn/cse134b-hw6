@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const caseStudies = (await getCollection("caseStudies")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const playlistNames = ["UI/UX Case Studies", "Development", "Client & Nonprofit"];
+
+const playlists = playlistNames
+  .map((name) => ({
+    name,
+    entries: caseStudies.filter((entry) => entry.data.playlist === name),
+  }))
+  .filter((playlist) => playlist.entries.length > 0);
+---
+
+<BaseLayout
+  title="My Playlists | Khang Nguyen"
+  description="Khang Nguyen's case studies and projects, grouped into playlists."
+>
+  <h1>My Playlists</h1>
+  <p>
+    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Totam tenetur
+    libero mollitia quod unde repellendus dolorum soluta! Nobis cum esse
+    cumque exercitationem at, ex dolorum! Explicabo fuga vitae sunt
+    praesentium!
+  </p>
+
+  {playlists.map((playlist, index) => (
+    <section class="playlist">
+      <img src="/images/placeholder.jpg" alt="" width="160" height="160" />
+      <p>Playlist {index + 1}</p>
+      <h2>{playlist.name}</h2>
+      <ol>
+        {playlist.entries.map((entry) => (
+          <li>
+            <img src={entry.data.cover} alt="" width="48" height="48" />
+            <div>
+              <a href={`/playlists/${entry.id}/`}>{entry.data.title}</a>
+              <p>{entry.data.summary}</p>
+            </div>
+            <span>Read case study</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</BaseLayout>

@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const caseStudies = (await getCollection("caseStudies")).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+
+  return caseStudies.map((entry, index) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      // "Next Track" is the next entry by order, looping back to the first one
+      next: caseStudies[(index + 1) % caseStudies.length],
+    },
+  }));
+}
+
+const { entry, next } = Astro.props;
+const { title, summary, role, team, timeline, tools, cover, coverAlt } = entry.data;
+
+const { Content, headings } = await render(entry);
+const sections = headings.filter((heading) => heading.depth === 2);
+---
+
+<BaseLayout title={`${title} Case Study | Khang Nguyen`} description={summary}>
+  <article class="case-study">
+    <header>
+      <p><a href="/playlists/">&larr; Back to My Playlists</a></p>
+      <img src={cover} alt={coverAlt} width="400" height="250" />
+      <h1>{title}</h1>
+      <p>{summary}</p>
+      <ul>
+        <li><b>Role:</b> {role}</li>
+        <li><b>Team:</b> {team}</li>
+        <li><b>Timeline:</b> {timeline}</li>
+        <li><b>Tools:</b> {tools}</li>
+      </ul>
+    </header>
+
+    <nav aria-label="Case study sections">
+      <h2>On this page</h2>
+      <ol>
+        {sections.map((section) => (
+          <li><a href={`#${section.slug}`}>{section.text}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="case-study-body">
+      <Content />
+    </div>
+
+    <footer>
+      <p>
+        <a href="/playlists/">&larr; Back to My Playlists</a>
+        {next.id !== entry.id && (
+          <a href={`/playlists/${next.id}/`}>Next Track: {next.data.title} &rarr;</a>
+        )}
+      </p>
+    </footer>
+  </article>
+</BaseLayout>
