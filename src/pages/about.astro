@@ -1,5 +1,45 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const experience = [
+  {
+    role: "Frontend Developer",
+    org: "ACM at UC San Diego",
+    dates: "May 2026 – Present",
+    summary:
+      "Build and maintain ACM's React websites, turning the design team's Figma mockups into production pages, including the site for DiamondHacks, ACM's annual hackathon.",
+  },
+  {
+    role: "Product Designer",
+    org: "West Coast Adult Soccer League",
+    dates: "Apr 2025 – Present",
+    summary:
+      "Designed and launched a Squarespace site from scratch for a South Orange County league with 800+ players across four divisions.",
+    link: "/playlists/wcasl/",
+  },
+  {
+    role: "Hack Project Mentor (SWE)",
+    org: "ACM at UC San Diego",
+    dates: "Oct 2025 – Jan 2026",
+    summary:
+      "Co-mentored a team of 5 through ACM Hack's quarterly projects program as they built Decidr, a cross-platform dining recommendation app.",
+  },
+  {
+    role: "Product Designer",
+    org: "Plastic Beach",
+    dates: "Apr 2025 – Jul 2025",
+    summary:
+      "Redesigned the website and recycling placard for a SoCal nonprofit reducing soft-plastic waste across 40+ retail and distribution partners.",
+    link: "/playlists/plastic-beach/",
+  },
+  {
+    role: "Student Intern",
+    org: "UC San Diego Health",
+    dates: "Jun 2022 – Aug 2022",
+    summary:
+      "OPTIMUS Program at the Center for Health Equity, Education, and Research (CHEER).",
+  },
+];
 ---
 
 <BaseLayout
@@ -15,25 +55,43 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     />
     <h1>About me</h1>
     <p>
-      Lorem ipsum dolor sit amet, <strong>consectetur adipiscing</strong>
-      elit. Sed do eiusmod tempor incididunt ut labore et dolore magna
-      aliqua.
+      I'm a developer and designer based in San Diego who loves building
+      websites that are visually appealing and intuitive to use.
     </p>
     <p>
-      Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
-      nisi ut aliquip ex ea commodo consequat.
+      For a while, I was committed to straight up coding. I wasn't really
+      thinking beyond just writing code. That's when I got introduced to UI/UX
+      design and it changed everything. Now I get to work right between design
+      and development, with the user always in the back of my mind.
     </p>
     <p>
-      Duis aute irure dolor in <em>reprehenderit</em> in voluptate velit
-      esse cillum dolore eu fugiat nulla pariatur.
+      I've worked with clients and organizations, redesigning websites for
+      nonprofits and building new ones from scratch for people who use them
+      every day.
     </p>
     <p>
-      Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
-      officia deserunt mollit anim id est laborum.
+      If you want someone who thinks about both the look and the feels, I'd
+      love to connect. <a href="/contact/">Say hi on my Contact page &rarr;</a>
     </p>
+  </section>
+
+  <section class="experience">
+    <h2>Experience</h2>
+    <ol>
+      {experience.map((job) => (
+        <li>
+          <h3>
+            {job.link ? <a href={job.link}>{job.role}</a> : job.role}
+            <span> · {job.org}</span>
+          </h3>
+          <p class="experience-dates">{job.dates}</p>
+          <p>{job.summary}</p>
+        </li>
+      ))}
+    </ol>
     <p>
-      Want to work together?
-      <a href="/contact/">Say hi on my Contact page &rarr;</a>
+      B.S. Computer Science, minor in Cognitive Science · UC San Diego · Sep
+      2023 – Jun 2027
     </p>
   </section>
 </BaseLayout>

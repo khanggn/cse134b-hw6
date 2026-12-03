@@ -36,7 +36,6 @@ const playlists = playlistNames
       <ol>
         {playlist.entries.map((entry) => (
           <li>
-            <img src={entry.data.cover} alt="" width="48" height="48" />
             <div>
               <a href={`/playlists/${entry.id}/`}>{entry.data.title}</a>
               <p>{entry.data.summary}</p>

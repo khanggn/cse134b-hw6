@@ -1,5 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const featured = (await getCollection("caseStudies"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
 ---
 <BaseLayout
   title="Khang Nguyen | Developer & Designer"
@@ -7,6 +12,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 >
   <section class="hero">
     <h1>Hi, I'm Khang</h1>
+    <p>
+      Frontend developer and UI/UX designer studying Computer Science &amp;
+      Cognitive Science at UC San Diego.
+    </p>
     <p>
       I like to <strong>design</strong> and <strong>code</strong>. Whether
       it's for clients, hackathons, or just for fun, I'm
@@ -30,63 +39,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>Featured Tracks</h2>
     <a href="/playlists/">See all playlists</a>
     <div class="card-grid">
-    <track-card>
-      <article>
-        <img
-          src="/images/placeholder.jpg"
-          alt="West Coast Adult Soccer League website homepage"
-          width="400"
-          height="250"
-        />
-        <h3>
-          <a href="/playlists/wcasl/">West Coast Adult Soccer League</a>
-        </h3>
-        <p>
-          Designed and launched a website for an 800+ player adult soccer
-          league in South Orange County.
-        </p>
-        <span>UI/UX case study</span>
-      </article>
-    </track-card>
- 
-    <track-card>
-      <article>
-        <img
-          src="/images/placeholder.jpg"
-          alt="Plastic Beach website homepage"
-          width="400"
-          height="250"
-        />
-        <h3>
-          <a href="/playlists/plastic-beach/">Plastic Beach</a>
-        </h3>
-        <p>
-          Redesigned the site and recycling materials for a SoCal nonprofit
-          cutting soft-plastic waste across 40+ retail and distribution
-          partners.
-        </p>
-        <span>UI/UX case study</span>
-      </article>
-    </track-card>
- 
-    <track-card>
-      <article>
-        <img
-          src="/images/placeholder.jpg"
-          alt="Propel redesigned homepage"
-          width="400"
-          height="250"
-        />
-        <h3>
-          <a href="/playlists/propel/">Extending Propel</a>
-        </h3>
-        <p>
-          Grocery planning feature that turns a passive list into a weekly
-          planning tool.
-        </p>
-        <span>UI/UX case study</span>
-      </article>
-    </track-card>
+      {featured.map((entry) => (
+        <track-card>
+          <article>
+            <h3>
+              <a href={`/playlists/${entry.id}/`}>{entry.data.title}</a>
+            </h3>
+            <p>{entry.data.summary}</p>
+            <span>{entry.data.playlist}</span>
+          </article>
+        </track-card>
+      ))}
     </div>
   </section>
  

@@ -13,8 +13,6 @@ const caseStudies = defineCollection({
     team: z.string(),
     timeline: z.string(),
     tools: z.string(),
-    cover: z.string(),
-    coverAlt: z.string(),
   }),
 });
 

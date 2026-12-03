@@ -426,7 +426,7 @@ nav[aria-label="Playlists"] a:hover {
 
 .playlist li {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 1fr auto;
     align-items: center;
     gap: 1rem;
     padding-block: 0.75rem;
@@ -435,10 +435,6 @@ nav[aria-label="Playlists"] a:hover {
 .playlist li p {
     margin: 0.25rem 0 0;
     font-size: var(--text-sm);
-}
-
-.playlist li img {
-    border-radius: 0.25rem;
 }
 
 .playlist li a {
@@ -479,6 +475,36 @@ nav[aria-label="Playlists"] a:hover {
 .about p:last-child {
     margin-top: 1rem;
     font-weight: 600;
+}
+/* experience list on the about page */
+.experience {
+    padding-block: 2rem 3rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.experience ol {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1.75rem;
+}
+
+.experience h3 {
+    margin: 0;
+    font-size: var(--text-base);
+}
+
+.experience h3 span {
+    font-weight: 400;
+}
+
+.experience p {
+    margin: 0.25rem 0 0;
+    max-width: 65ch;
+}
+
+.experience-dates {
+    font-size: var(--text-sm);
 }
 
 /* WRAPPED PAGE */

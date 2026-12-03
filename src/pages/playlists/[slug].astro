@@ -18,7 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { entry, next } = Astro.props;
-const { title, summary, role, team, timeline, tools, cover, coverAlt } = entry.data;
+const { title, summary, role, team, timeline, tools } = entry.data;
 
 const { Content, headings } = await render(entry);
 const sections = headings.filter((heading) => heading.depth === 2);
@@ -28,7 +28,6 @@ const sections = headings.filter((heading) => heading.depth === 2);
   <article class="case-study">
     <header>
       <p><a href="/playlists/">&larr; Back to My Playlists</a></p>
-      <img src={cover} alt={coverAlt} width="400" height="250" />
       <h1>{title}</h1>
       <p>{summary}</p>
       <ul>
